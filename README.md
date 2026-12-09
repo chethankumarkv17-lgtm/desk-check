@@ -2,16 +2,19 @@
 
 ### Evidence Over Hype
 
-Desk-Check is a Python-based financial research assistant prototype designed to help Indian retail investors distinguish evidence-backed claims from rumours and misleading information.
+Desk-Check is a Python-based financial research assistant prototype designed to help Indian retail investors distinguish evidence-backed claims from rumours and potentially misleading information.
 
 ## Project Features
 
-- **Citation Verification:** Checks whether a claim's quoted evidence exists in the original source.
+- **Citation Verification:** Checks whether quoted evidence exists in the original source.
 - **Data Ingestion:** Loads research documents from JSON files and converts them into searchable chunks.
-- **Rumour Detection:** Prototype keyword-based detection of potentially suspicious claims.
+- **Rumour Detection:** Uses keyword-based rules to flag potentially suspicious claims.
+- **Analyst Pipeline:** Extracts sentences and associates them with shorter evidence quotes.
+- **Portfolio Risk Checks:** Includes basic stock allocation and portfolio drawdown limit checks.
 - **Forecast Evaluation:** Planned feature using the Brier score.
-- **Portfolio Risk Management:** Planned feature for position limits and drawdown controls.
 - **Market Shock Testing:** Planned adversarial misinformation testing.
+
+> Note: Citation verification currently checks exact quote presence. It does not yet establish whether the source semantically proves a claim.
 
 ## Project Architecture
 
@@ -19,15 +22,20 @@ Desk-Check is a Python-based financial research assistant prototype designed to 
 desk-check/
 ├── app.py
 ├── pipeline/
-│   ├── ingest.py
 │   ├── agents.py
 │   ├── citations.py
-│   ├── rumours.py
-│   └── portfolio.py
+│   ├── ingest.py
+│   ├── portfolio.py
+│   └── rumours.py
 ├── data/
+│   └── sample.json
 ├── outputs/
+├── requirements.txt
+├── test_agents.py
 ├── test_citations.py
 ├── test_ingest.py
+├── test_portfolio.py
+├── test_rumours.py
 ├── README.md
 └── .gitignore
 ```
@@ -37,16 +45,18 @@ desk-check/
 - Python
 - JSON
 - Dataclasses
-- FastAPI (planned)
-- Streamlit (planned)
+- Streamlit
+- FastAPI and Uvicorn (installed dependencies; API integration is not yet implemented)
+- Pydantic
+- python-dotenv
 
 ## AI Model
 
-No external AI/LLM model has been integrated into the current prototype. The existing citation verification and rumour detection components use deterministic Python logic.
+No external AI/LLM model has been integrated into the current prototype. Citation verification, analyst processing, portfolio checks, and rumour detection currently use deterministic Python logic.
 
 ## AI Development Disclosure
 
-AI coding assistant used: ChatGPT (OpenAI), for coding guidance, debugging, explanations and development assistance.
+OpenAI ChatGPT was used for coding guidance, debugging assistance, explanations, and project development support.
 
 ## Installation
 
@@ -72,24 +82,43 @@ source .venv/Scripts/activate
 Install dependencies:
 
 ```bash
-python -m pip install fastapi uvicorn streamlit pydantic python-dotenv
+python -m pip install -r requirements.txt
 ```
 
-Run the current tests:
+## Running the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## Running Tests
+
+Run the project tests individually:
 
 ```bash
 python test_citations.py
+python test_agents.py
 python test_ingest.py
+python test_rumours.py
+python test_portfolio.py
 ```
 
 ## Risk Disclaimer
 
-Desk-Check is an educational and experimental project. It is not a registered investment adviser and does not provide financial advice or recommendations to buy, sell or hold securities.
+Desk-Check is an educational and experimental project. It is not a registered investment adviser and does not provide financial advice or recommendations to buy, sell, or hold securities.
 
-Financial markets involve risk. Forecasts and research outputs are estimates, not guarantees of returns. Always conduct independent research before making investment decisions.
+Financial markets involve risk. Research outputs and forecasts are not guarantees of returns. Always conduct independent research before making investment decisions.
 
 ## Project Status
 
 This project is under active development for the Promptwaves / Hack2Skill challenge.
 
-Features and evaluation metrics will be expanded as development progresses.
+Core prototype components include data ingestion, basic citation checking, rule-based rumour detection, an analyst pipeline, a Streamlit interface, and basic portfolio risk checks.
+
+Forecast evaluation, advanced misinformation resistance, and Market Shock testing remain planned improvements.
