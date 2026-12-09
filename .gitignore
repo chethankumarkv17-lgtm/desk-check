@@ -1,0 +1,22 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Private datasets (keep our small demo dataset)
+data/*
+!data/sample.json
+
+# Generated outputs
+outputs/*
+
+# VS Code
+.vscode/
