@@ -1,53 +1,37 @@
 
-import re
+import json
+from pathlib import Path
 
 from pipeline.citations import Claim, filter_claims
 
 
-def extract_sentences(source_text: str) -> list[str]:
-    """Split a source document into individual sentences."""
+def load_claims(claims_path="claims/claims.json"):
+    """Load independently written claims from JSON."""
 
-    sentences = re.split(r"(?<=[.!?])\s+", source_text.strip())
+    path = Path(claims_path)
 
-    return [
-        sentence.strip()
-        for sentence in sentences
-        if len(sentence.split()) >= 3
-    ]
+    data = json.loads(
+        path.read_text(encoding="utf-8")
+    )
 
+    claims = []
 
-def make_evidence_quote(sentence: str) -> str:
-    """Select a shorter phrase from the end of a sentence."""
+    for item in data:
+        claim = Claim(
+        text=item["text"],
+    chunk_id=item["chunk_id"],
+    quote=item["quote"],
+    claim_id=item["claim_id"]
+)
 
-    words = sentence.split()
+        claims.append(claim)
 
-    quote_length = min(4, len(words) - 1)
-
-    return " ".join(words[-quote_length:])
+    return claims
 
 
 def run_analyst(chunks: dict[str, str]):
 
-    claims = []
-
-    for chunk_id, source_text in chunks.items():
-
-        if not source_text or not source_text.strip():
-            continue
-
-        sentences = extract_sentences(source_text)
-
-        for sentence in sentences:
-
-            quote = make_evidence_quote(sentence)
-
-            claim = Claim(
-                text=sentence,
-                chunk_id=chunk_id,
-                quote=quote
-            )
-
-            claims.append(claim)
+    claims = load_claims()
 
     kept, rejected, pass_rate = filter_claims(
         claims,

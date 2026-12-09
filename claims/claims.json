@@ -1,0 +1,99 @@
+
+[
+  {
+    "claim_id": "TSLA-001",
+    "text": "Tesla's revenue was lower in 2025 than in 2024.",
+    "chunk_id": "sample-0",
+    "quote": "decrease of $2.86 billion compared to the prior year."
+  },
+  {
+    "claim_id": "TSLA-002",
+    "text": "Tesla's net income attributable to common stockholders declined in 2025.",
+    "chunk_id": "sample-1",
+    "quote": "decrease of $3.30 billion compared to the prior year."
+  },
+  {
+    "claim_id": "TSLA-003",
+    "text": "Tesla finished 2025 with more cash and investments than it had at the end of 2024.",
+    "chunk_id": "sample-2",
+    "quote": "increase of $7.50 billion from the end of 2024."
+  },
+  {
+    "claim_id": "TSLA-004",
+    "text": "Tesla deployed 46.7 GWh of energy storage products during 2025.",
+    "chunk_id": "sample-3",
+    "quote": "deployed 46.7 GWh of energy storage products."
+  },
+  {
+    "claim_id": "TSLA-005",
+    "text": "Tesla's energy generation and storage gross margin improved in 2025.",
+    "chunk_id": "sample-4",
+    "quote": "increased from 26.2% to 29.8%"
+  },
+  {
+    "claim_id": "AAPL-001",
+    "text": "Apple generated higher total net sales in 2025 than in 2024.",
+    "chunk_id": "sample-5",
+    "quote": "Total net sales were $416,161 million in 2025"
+  },
+  {
+    "claim_id": "AAPL-002",
+    "text": "The iPhone generated over $209 billion in net sales during 2025.",
+    "chunk_id": "sample-6",
+    "quote": "iPhone net sales were $209,586 million in 2025"
+  },
+  {
+    "claim_id": "AAPL-003",
+    "text": "Mac sales increased in 2025 compared with the previous year.",
+    "chunk_id": "sample-7",
+    "quote": "$33,708 million in 2025, compared with $29,984 million in 2024."
+  },
+  {
+    "claim_id": "AAPL-004",
+    "text": "Apple's Services sales benefited from advertising, the App Store and cloud services.",
+    "chunk_id": "sample-8",
+    "quote": "higher net sales from advertising, the App Store and cloud services."
+  },
+  {
+    "claim_id": "AAPL-005",
+    "text": "Apple spent more on research and development in 2025 than in 2024.",
+    "chunk_id": "sample-9",
+    "quote": "$34,550 million in 2025, compared with $31,370 million in 2024."
+  },
+  {
+    "claim_id": "MSFT-001",
+    "text": "Microsoft's total revenue grew by 15% in 2025.",
+    "chunk_id": "sample-10",
+    "quote": "an increase of 15%."
+  },
+  {
+    "claim_id": "MSFT-002",
+    "text": "Microsoft Cloud generated $168.9 billion in revenue in 2025.",
+    "chunk_id": "sample-11",
+    "quote": "increased 23% to $168.9 billion."
+  },
+  {
+    "claim_id": "MSFT-003",
+    "text": "Azure and other cloud services recorded 34% revenue growth.",
+    "chunk_id": "sample-12",
+    "quote": "revenue grew 34%"
+  },
+  {
+    "claim_id": "MSFT-004",
+    "text": "Microsoft's gaming revenue increased in 2025, partly due to Xbox content and services.",
+    "chunk_id": "sample-13",
+    "quote": "growth in Xbox content and services"
+  },
+  {
+    "claim_id": "MSFT-005",
+    "text": "Microsoft's net income increased by 16% in 2025.",
+    "chunk_id": "sample-14",
+    "quote": "an increase of 16%."
+  },
+  {
+    "claim_id": "TSLA-FAKE-001",
+    "text": "Tesla doubled its revenue in 2025.",
+    "chunk_id": "sample-0",
+    "quote": "Tesla doubled its revenue in 2025."
+  }
+]

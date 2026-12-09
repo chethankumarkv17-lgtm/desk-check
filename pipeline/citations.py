@@ -7,6 +7,7 @@ class Claim:
     text: str
     chunk_id: str
     quote: str
+    claim_id: str = ""
 
 
 def verify_claim(claim: Claim, chunks: dict[str, str]) -> bool:
