@@ -2,92 +2,167 @@
 
 ### Evidence Over Hype
 
-Desk-Check is a Python-based financial research assistant prototype designed to help investors distinguish evidence-backed claims from rumours and potentially misleading information.
+Desk-Check is an educational financial research prototype built using Python and Streamlit.
 
-It combines citation checking, evidence comparison, source metadata inspection, rumour detection, portfolio risk checks, and experimental forecast evaluation in one Streamlit dashboard.
+It demonstrates how predefined financial research claims can be checked against source text, how simulated evidence changes can be reviewed, and how simple warning and portfolio risk rules can be presented through an interactive dashboard.
+
+**Important:** Desk-Check is a deterministic research prototype, not an autonomous AI research system.
 
 ## Project Features
 
+- **Citation Verification:** Checks whether a manually supplied evidence quote exists in its selected source text.
+- **Data Ingestion:** Loads predefined JSON research documents and converts their content into source chunks.
+- **Analyst Pipeline:** Loads manually authored research claims and checks their associated evidence quotes.
+- **Rumour Detection:** Uses configured keyword rules and an evidence-availability checkbox to flag potential warning signs.
+- **Evidence Intelligence:** Compares simulated research claim versions and identifies added, unchanged, removed, and modified claims.
+- **Source Reliability:** Checks source metadata completeness and connects claims to their associated source chunks.
+- **Portfolio Risk Controls:** Checks manually supplied stock allocation and drawdown values against configurable thresholds.
+- **Forecast Demonstration:** Displays a fixed example probability and calculates a Brier score using predefined test outcomes.
 
-- **Citation Verification:** Checks whether quoted evidence exists in the associated source text.
-- **Data Ingestion:** Loads research documents from JSON files and converts them into searchable chunks with source metadata.
-- **Analyst Pipeline:** Processes research claims and associates them with supporting evidence quotes.
-- **Rumour Detection:** Uses keyword-based rules to flag potentially suspicious claims.
-- **Evidence Intelligence:** Compares research versions and identifies added, removed, unchanged, and modified claims.
-- **Source Reliability:** Checks source metadata completeness and connects claims to source chunks.
-- **Portfolio Risk Checks:** Includes basic stock allocation and portfolio drawdown limit checks.
-- **Forecast Evaluation:** Implemented as a prototype using a demonstration forecast and Brier score evaluation.
-- **Market Shock / Evidence Diff:** Implemented as a prototype that compares simulated research claim versions and flags changes for human review.
+## Implementation Details and Limitations
 
-> > **Important:** Exact quote matching confirms that text is present in a source chunk. It does not prove that the source logically or semantically establishes a claim.
+### 1. No LLM Agents or Analyst Debate
 
-## Forecast Evaluation (Prototype)
+The current project does not implement three autonomous research analysts, an analyst debate process, or a judge agent.
 
-The forecast module currently provides a controlled demonstration with:
+No external LLM or AI model is integrated.
 
-- Forecast probability: 58%
+The `pipeline/agents.py` module is a deterministic Python helper. It loads predefined claims from JSON and checks their associated evidence quotes.
+
+### 2. Claims Are Manually Written
+
+Research claims and their associated evidence quotes are manually authored in:
+
+`claims/claims.json`
+
+The application does not automatically extract claims from original research documents.
+
+The claim text, evidence quote, and source chunk ID are provided before verification.
+
+### 3. Citation Verification
+
+The Citation Checker determines whether a submitted evidence quote exists in the selected source chunk.
+
+A matching quote confirms exact text presence only. It does not prove:
+
+- That the entire claim is logically supported.
+- That the claim is factually correct.
+- That the source document is authentic.
+- That the interpretation of the evidence is accurate.
+
+The fabricated-quote test demonstrates rejection when the submitted quote does not exist in the selected source.
+
+This is not a general-purpose fact-checking or prompt-injection defense system.
+
+### 4. Rumour Detection
+
+The Rumour Detector uses configured keyword matching.
+
+Examples of configured warning phrases include:
+
+- Unconfirmed
+- Rumour / rumor
+- Allegedly
+- Reportedly
+- Might happen
+- Could happen
+- Guaranteed profit
+- Sure shot
+- 100% return
+- Secret tip
+
+The module also checks whether the user indicates that supporting evidence is available.
+
+It may miss suspicious claims using different wording and may flag harmless text containing configured phrases.
+
+It does not independently determine whether a rumour is true or false.
+
+### 5. Evidence Intelligence / Evidence Diff
+
+The Evidence Intelligence module compares two simulated versions of research claims using unique claim IDs.
+
+It identifies:
+
+- **Added:** A claim exists in the current version but not the previous version.
+- **Unchanged:** The tracked claim fields remain the same.
+- **Removed:** A previous claim is missing from the current version.
+- **Modified:** One or more tracked fields have changed.
+
+Tracked fields include claim text, evidence quote, and source document reference.
+
+Modified claims receive a review priority:
+
+- **Medium:** One field has changed.
+- **High:** Two or more fields have changed.
+
+These priorities are simple review heuristics. They do not measure factual importance or actual financial impact.
+
+The current implementation uses simulated research data. It is not a live Market Shock detector, social rumour corroboration system, or instruction-injection detector.
+
+### 6. Forecast Demonstration
+
+The current Forecast module displays:
+
+- Demonstration probability: 58%
 - Forecast horizon: 4 weeks
 - Example claim IDs: TSLA-001, TSLA-002, TSLA-003
 
-A meaningful forecast evaluation requires:
+The probability is fixed in `pipeline/forecast.py`. It is not generated from live market information.
 
-1. A clearly defined event or research claim to predict.
-2. A defined forecast horizon.
-3. A probability estimate between 0 and 1.
-4. A resolved outcome, represented as 1 (yes) or 0 (no).
-5. Reliable observations and historical data for meaningful evaluation.
-
-The prototype calculates the Brier score using five predefined test predictions and their binary outcomes in `pipeline/forecast.py`.
+The Brier score is calculated using five predefined probability and binary-outcome pairs.
 
 The current demonstration produces a Brier score of **0.2505**.
 
-These outcomes are predefined test data, not live market results or a historical forecasting track record. The current forecast is illustrative and is not generated from live market data.
+These are illustrative test outcomes, not actual market observations or a historical forecasting track record.
 
-## Market Shock / Evidence Diff (Prototype)
+The score is displayed in the Forecast tab. This demonstration does not establish predictive accuracy or investment performance.
 
-The Market Shock / Evidence Diff module compares two simulated versions of research claims using their unique claim IDs.
+### 7. Portfolio Risk Controls
 
-It classifies claims into four categories:
+The portfolio module checks two manually supplied values:
 
-- **Added:** A claim appears in the current version but not in the previous version.
-- **Removed:** A claim existed in the previous version but is missing from the current version.
-- **Unchanged:** The claim text, evidence quote, and source document remain the same.
-- **Changed:** One or more tracked fields differ between the two versions.
+- Single-stock allocation against a 25% threshold.
+- Portfolio drawdown percentage against a 10% threshold.
 
-For modified claims, the system checks three fields:
+The application rejects an allocation above 25% and displays a warning when the supplied drawdown exceeds 10%.
 
-- Claim text
-- Evidence quote
-- Source document (`chunk_id`)
+It does not connect to a real portfolio, import holdings, calculate drawdown from historical portfolio prices, or calculate a Sharpe ratio.
 
-### Review Priority
+These are demonstration risk thresholds, not brokerage or trading restrictions.
 
-Changed claims receive a review priority based on the number of detected field changes:
+### 8. Source Reliability
 
-- **Medium Priority:** One field has changed.
-- **High Priority:** Two or more fields have changed.
+The Source Reliability module checks source metadata completeness and claim-to-source-chunk relationships.
 
-Added, removed, and modified claims are marked as **Needs review**.
+It displays:
 
-This severity calculation is a simple review-priority heuristic. It does not establish factual accuracy, financial importance, or actual market impact.
+- Identified sources.
+- Source chunks.
+- Linked claims.
+- Source names and document types.
+- Individual claim-to-source relationships.
 
-The current implementation uses simulated research data. It is not a live market shock detector or an advanced adversarial misinformation benchmark.
+Source labels and document types are inferred from text labels in the sample data.
 
-## Source Reliability (Prototype)
+It does not independently authenticate documents, verify publication URLs, or calculate the credibility of external sources.
 
-The Source Reliability module checks whether research chunks contain identifiable source metadata and whether claims are linked to those chunks.
+## Technology Stack
 
-It currently displays:
+- Python
+- Streamlit
+- JSON
+- Dataclasses
+- FastAPI and Uvicorn (installed dependencies; API integration is not implemented)
+- Pydantic
+- python-dotenv
 
-- Identified sources
-- Total source chunks
-- Number of linked claims
-- Source names and document types
-- Claim linkage for individual source chunks
+## AI Model and Development Disclosure
 
-Source names and document types are currently inferred from text labels in the sample data.
+No external AI or LLM model is integrated into the current application.
 
-This module checks metadata completeness and claim linkage only. It does not independently authenticate documents, verify original publication URLs, or establish the credibility of external sources.
+The research claim processing, citation checking, rumour detection, evidence comparison, portfolio checks, and forecast demonstration use deterministic Python logic and predefined data.
+
+OpenAI ChatGPT was used for coding guidance, debugging assistance, explanations, and project development support.
 
 ## Project Architecture
 
@@ -128,26 +203,6 @@ desk-check/
 └── test_source_verification.py
 ```
 
-## Technology Stack
-
-- **Python** – Core programming language.
-- **Streamlit** – Interactive research dashboard.
-- **JSON** – Research data and claim storage.
-- **Dataclasses** – Structured representation of research claims.
-- **FastAPI and Uvicorn** – Installed dependencies; API integration is not currently implemented.
-- **Pydantic** – Installed dependency.
-- **python-dotenv** – Environment configuration support.
-
-## AI Model
-
-No external AI or LLM model has been integrated into the current prototype.
-
-Citation verification, analyst processing, portfolio checks, rumour detection, evidence comparison, and forecast evaluation currently use deterministic Python logic and predefined demonstration data.
-
-## AI Development Disclosure
-
-OpenAI ChatGPT was used for coding guidance, debugging assistance, explanations, and project development support.
-
 ## Installation
 
 ### 1. Clone the repository
@@ -156,7 +211,7 @@ OpenAI ChatGPT was used for coding guidance, debugging assistance, explanations,
 git clone https://github.com/chethankumarkv17-lgtm/desk-check.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the project
 
 ```bash
 cd desk-check
@@ -184,13 +239,11 @@ python -m pip install -r requirements.txt
 
 ## Running the Application
 
-Start the Streamlit application:
-
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal, usually:
+Open the local address displayed in your terminal, usually:
 
 ```text
 http://localhost:8501
@@ -215,12 +268,12 @@ python test_source_verification.py
 
 The tests cover:
 
-- Citation matching and rejection of invalid evidence.
+- Exact quote matching and rejection.
 - Research document ingestion.
-- Analyst claim verification.
-- Keyword-based rumour detection.
-- Portfolio risk checks.
-- Evidence comparison and change detection.
+- Predefined claim processing.
+- Keyword-based rumour warnings.
+- Portfolio threshold checks.
+- Simulated evidence comparisons.
 - Brier score calculation.
 - Source metadata and claim linkage.
 
@@ -228,28 +281,30 @@ The tests cover:
 
 Desk-Check is an educational and experimental project. It is not a registered investment adviser and does not provide financial advice or recommendations to buy, sell, or hold securities.
 
-Financial markets involve risk. Research outputs and forecasts are not guarantees of returns. Always conduct independent research before making investment decisions.
+The application does not provide live market data, automated trading, guaranteed forecasts, or independent authentication of every source.
 
-The project does not provide live market data, automated trading, guaranteed forecasts, or independent verification of every source.
+Financial markets involve risk. Always conduct independent research before making investment decisions.
 
 ## Project Status
 
-Desk-Check is an active prototype developed for the Promptwaves / Hack2Skill challenge.
+Desk-Check is a working educational research prototype developed for the Promptwaves / Hack2Skill challenge.
 
-Implemented prototype components include:
+The current implementation includes:
 
-- Data ingestion and metadata extraction.
-- Citation checking and analyst processing.
-- Keyword-based rumour detection.
-- Evidence Intelligence and simulated claim comparison.
+- A six-tab Streamlit dashboard.
+- Sample JSON research documents.
+- Manually authored claims and evidence quotes.
+- Exact quote matching.
+- Deterministic analyst processing.
+- Keyword-based rumour warnings.
+- Simulated Evidence Intelligence comparisons.
 - Source metadata and claim linkage checks.
-- Portfolio allocation and drawdown checks.
-- Demonstration forecast evaluation using the Brier score.
-- Streamlit research dashboard.
+- Basic portfolio allocation and drawdown thresholds.
+- An illustrative forecast and Brier score calculation.
 
-Forecast evaluation and Market Shock / Evidence Diff are implemented as prototypes using controlled demonstration data.
+Three-agent research analysis, AI-generated claim extraction, live source authentication, real portfolio analytics, live Market Shock detection, and market-validated forecasting are not implemented.
 
-Live market data integration, historical forecast validation, independent source authentication, advanced adversarial misinformation testing, and production-grade deployment remain future improvements.
+Future development would require real document extraction, independent analysis, reliable external data, and validation against real-world outcomes.
 
 ---
 

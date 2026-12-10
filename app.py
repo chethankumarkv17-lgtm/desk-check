@@ -280,7 +280,7 @@ col1.metric(
 )
 
 col2.metric(
-    "Verified Quotes",
+    "Matching Quotes",
     len(verified)
 )
 
@@ -616,27 +616,32 @@ with tab3:
 
     if st.button("Analyze Claim", key="analyze_rumour"):
 
-        warnings = assess_rumour(
-            rumour,
-            has_evidence
-        )
+        if not rumour.strip():
 
-        if warnings:
-
-            st.warning("Warning signs detected.")
-
-            for warning in warnings:
-
-                st.write("⚠️", warning)
+            st.info("Please enter a claim before analyzing it.")
 
         else:
 
-            st.success("No configured warning signs detected.")
+            warnings = assess_rumour(
+                rumour,
+                has_evidence
+            )
 
-        st.info(
-            "This is a keyword-based warning system. "
-            "It does not independently determine whether a rumour is true."
-        )
+            if warnings:
+
+                st.warning("Warning signs detected.")
+
+                for warning in warnings:
+                    st.write("⚠️", warning)
+
+            else:
+
+                st.success("No configured warning signs detected.")
+
+    st.caption(
+        "This is a keyword-based warning system. "
+        "It does not independently determine whether a rumour is true."
+    )
 
 
 # ==================================================
