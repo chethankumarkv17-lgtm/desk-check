@@ -17,8 +17,15 @@ assert results["pass_rate"] == 15 / 16
 
 # Check verified evidence quotes
 for claim in results["verified"]:
-    assert claim.quote in chunks[claim.chunk_id]
+    source_text = chunks[claim.chunk_id]["text"]
+    assert claim.quote in source_text
     assert claim.quote != claim.text
+
+# Extract text for the citation checker
+text_chunks = {
+    chunk_id: item["text"]
+    for chunk_id, item in chunks.items()
+}
 
 # Check fabricated claim
 fake_claim = Claim(
@@ -29,7 +36,7 @@ fake_claim = Claim(
 
 kept, rejected, pass_rate = filter_claims(
     [fake_claim],
-    chunks
+    text_chunks
 )
 
 assert len(kept) == 0

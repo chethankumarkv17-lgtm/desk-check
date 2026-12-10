@@ -1,36 +1,45 @@
-
+from pipeline.agents import load_claims
 from pipeline.citations import Claim
 from pipeline.evidence_diff import compare_claims
 
+claims = load_claims()
 
-# Previous version of claims
-old_claims = [
-    Claim("Tesla revenue declined.", "sample-0", "revenue declined", "TSLA-001"),
-    Claim("Tesla income declined.", "sample-1", "income declined", "TSLA-002"),
-    Claim("Tesla increased cash.", "sample-2", "cash increased", "TSLA-003"),
+# Create an intentionally modified claim
+changed_claim = Claim(
+    text=claims[0].text + " [UPDATED]",
+    chunk_id=claims[0].chunk_id,
+    quote=claims[0].quote,
+    claim_id=claims[0].claim_id
+)
+
+previous = claims[:3]
+
+current = [
+    changed_claim,
+    claims[1],
+    claims[3]
 ]
 
-# Updated version of claims
-new_claims = [
-    Claim("Tesla revenue declined.", "sample-0", "revenue declined", "TSLA-001"),
-    Claim("Tesla cash increased significantly.", "sample-2", "cash increased significantly", "TSLA-003"),
-    Claim("Tesla energy storage grew.", "sample-3", "energy storage grew", "TSLA-004"),
-]
-
-result = compare_claims(old_claims, new_claims)
+result = compare_claims(previous, current)
 
 print("ADDED:", len(result["added"]))
 print("KEPT:", len(result["kept"]))
 print("REMOVED:", len(result["removed"]))
 print("CHANGED:", len(result["changed"]))
 
-assert len(result["added"]) == 1
+# Verify added claim
+assert result["added"][0]["claim_id"] == claims[3].claim_id
+
+# Verify removed claim
+assert result["removed"][0]["claim_id"] == claims[2].claim_id
+
+# Verify kept claims
 assert len(result["kept"]) == 1
-assert len(result["removed"]) == 1
+
+# Verify changed claim
 assert len(result["changed"]) == 1
+assert "Claim text changed" in result["changed"][0]["changes"]
+assert result["changed"][0]["severity"] == "Medium"
+assert result["changed"][0]["review_status"] == "Needs review"
 
-assert result["added"][0].claim_id == "TSLA-004"
-assert result["removed"][0].claim_id == "TSLA-002"
-assert result["changed"][0]["claim_id"] == "TSLA-003"
-
-print("\nALL EVIDENCE DIFF TESTS PASSED!")
+print("\nALL EVIDENCE INTELLIGENCE TESTS PASSED!")
